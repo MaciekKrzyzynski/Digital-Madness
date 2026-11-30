@@ -27314,7 +27314,7 @@ ParticleSystem:
         m_Curve:
         - serializedVersion: 3
           time: 0
-          value: 0
+          value: 0.32307434
           inSlope: 0
           outSlope: 0
           tangentMode: 0
@@ -27332,7 +27332,7 @@ ParticleSystem:
           outWeight: 0.33333334
         - serializedVersion: 3
           time: 1
-          value: 0
+          value: 0.32307434
           inSlope: 0.11969221
           outSlope: 0.11969221
           tangentMode: 0
@@ -32159,7 +32159,7 @@ ParticleSystem:
         m_Curve:
         - serializedVersion: 3
           time: 0
-          value: 0
+          value: 0.32307434
           inSlope: 0
           outSlope: 0
           tangentMode: 0
@@ -32177,7 +32177,7 @@ ParticleSystem:
           outWeight: 0.33333334
         - serializedVersion: 3
           time: 1
-          value: 0
+          value: 0.32307434
           inSlope: 0.11969221
           outSlope: 0.11969221
           tangentMode: 0

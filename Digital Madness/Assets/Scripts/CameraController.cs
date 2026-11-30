@@ -10,10 +10,15 @@ public class CameraController : MonoBehaviour
     public float distance = 0.001f;
     public Level level;
     private Vector3 offset = Vector3.zero;
-    private Vector3 previous = Vector3.zero; 
+    private Vector3 previous = Vector3.zero;
+    float prevLevel;
     void LateUpdate()
     {
-
+        if (prevLevel != level.currentLevel)
+        {
+            offset = Vector3.zero;
+            previous = Vector3.zero;
+        }
         // position = above + behind, in the player's local frame
         Vector3 targetPos = player.parent.position + player.up * height - player.parent.forward * distance;
 
@@ -32,8 +37,8 @@ public class CameraController : MonoBehaviour
             offset.z = Mathf.Clamp(offset.z, -1.2f, 1.2f);
             transform.Rotate(offset.z * 4.583f, 0f , 0f, Space.Self);
         }
-
-
+        
+        prevLevel = level.currentLevel; 
         previous = player.parent.position; 
     }
 }

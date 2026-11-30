@@ -14,6 +14,8 @@ public class ProjectileScript : MonoBehaviour
     public float speed = 10;
     public Level level;
 
+    Vector3 normal;
+
     // Plane
     Quaternion rotation = Quaternion.identity;
 
@@ -72,8 +74,17 @@ public class ProjectileScript : MonoBehaviour
 
     void FixedUpdate()
     {
+        if (level.currentLevel == 0)
+        {
+            Destroy(gameObject);
+        }
         if (level.currentLevel == 1)
         {
+            if (planeSurface == null)
+            {
+                Destroy(gameObject);
+                return;
+            }
             if (!Physics.Raycast(transform.position, Vector3.down, 10, LayerMask.GetMask("Default")))// check if plane is below the projectile 
             {
                 Destroy(gameObject);
@@ -84,10 +95,16 @@ public class ProjectileScript : MonoBehaviour
         }
         else if (level.currentLevel == 2)
         {
+            if (CylinderSurface == null)
+            {
+                Destroy(gameObject);
+                return;
+            }
+
             Vector3 position = rb.position - (rb.rotation * Vector3.up) * speed * Time.fixedDeltaTime;
 
             // no rotation on the x
-            Vector3 normal = new Vector3(0f, position.y - CylinderSurface.transform.position.y, position.z - CylinderSurface.transform.position.z).normalized;
+            normal = new Vector3(0f, position.y - CylinderSurface.transform.position.y, position.z - CylinderSurface.transform.position.z).normalized;
 
             position.y = CylinderSurface.transform.position.y + normal.y * CylinderRadius;
             position.z = CylinderSurface.transform.position.z + normal.z * CylinderRadius;
@@ -104,9 +121,15 @@ public class ProjectileScript : MonoBehaviour
         }
         else if (level.currentLevel == 3)
         {
+            if (sphereSurface == null)
+            {
+                Destroy(gameObject);
+                return;
+            }
+
             Vector3 position = rb.position - (rb.rotation * Vector3.up) * speed * Time.fixedDeltaTime;
 
-            Vector3 normal = (position - sphereSurface.transform.position).normalized;
+            normal = (position - sphereSurface.transform.position).normalized;
 
             position = sphereSurface.transform.position + normal * SphereRadius;
 
