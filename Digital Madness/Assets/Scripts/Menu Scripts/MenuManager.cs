@@ -13,7 +13,8 @@ public class MenuManager : MonoBehaviour
     public GameObject playerSphereAttach;
     public GameObject playerPlaneAttach;
     public GameObject projectilePrefab;
-    public Level level; 
+    public Level level;
+    public Material backgroundMaterial; 
 
     private void Awake()
     {
@@ -24,7 +25,6 @@ public class MenuManager : MonoBehaviour
         playerSphereAttach.SetActive(false);
         playerPlaneAttach.SetActive(false);
         projectilePrefab.GetComponent<ProjectileScript>().enabled = false;
-
     }
     public void ShowInstructions()
     {
@@ -55,6 +55,7 @@ public class MenuManager : MonoBehaviour
         Player.transform.parent.gameObject.SetActive(true);
         Player.transform.position = new Vector3(0.0f, 18.0f, 0.0f);
         projectilePrefab.GetComponent<ProjectileScript>().enabled = true;
+        backgroundMaterial.SetColor("_Colour", new Color(0.367f, 0.012f, 0.50f, 1f)); //Purple
 
         turnEverythingOff(); 
         Sphere.SetActive(true);
@@ -68,6 +69,7 @@ public class MenuManager : MonoBehaviour
         Player.transform.parent.gameObject.SetActive(true);
         Player.transform.position = new Vector3(0.0f, 13.0f, 0.0f);
         projectilePrefab.GetComponent<ProjectileScript>().enabled = true;
+        backgroundMaterial.SetColor("_Colour", new Color(0.452f, 0.0f, 0.452f, 1f)); //Dark Purple
 
         turnEverythingOff();
         Cylinder.SetActive(true);
@@ -81,6 +83,8 @@ public class MenuManager : MonoBehaviour
         Player.transform.parent.gameObject.SetActive(true);
         Player.transform.position = new Vector3(0.0f, 1.0f, 0.0f);
         projectilePrefab.GetComponent<ProjectileScript>().enabled = true;
+        backgroundMaterial.SetColor("_Colour", new Color(0.574f, 0.66f, 0.464f, 1f)); //Light Green
+
         turnEverythingOff();
         Plane.SetActive(true);
     }

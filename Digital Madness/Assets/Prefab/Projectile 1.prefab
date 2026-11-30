@@ -157,7 +157,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectileScript
   speed: 10
-  level: {fileID: 0}
+  level: {fileID: 11400000, guid: 835218dd07fef364d92f03148fb2fe9b, type: 2}
 --- !u!96 &201992200510965110
 TrailRenderer:
   serializedVersion: 4
@@ -207,7 +207,7 @@ TrailRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Time: 0.18
+  m_Time: 0.12
   m_PreviewTimeScale: 1
   m_Parameters:
     serializedVersion: 3

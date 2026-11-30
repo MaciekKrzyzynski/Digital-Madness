@@ -1,3 +1,5 @@
+using Unity.Mathematics;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class CameraController : MonoBehaviour
@@ -6,7 +8,9 @@ public class CameraController : MonoBehaviour
 
     public float height = 10f;
     public float distance = 0.001f;
-
+    public Level level;
+    private Vector3 offset = Vector3.zero;
+    private Vector3 previous = Vector3.zero; 
     void LateUpdate()
     {
 
@@ -15,5 +19,21 @@ public class CameraController : MonoBehaviour
 
         transform.position = targetPos;
         transform.LookAt(player.position, player.up);
+        if (level.currentLevel == 2 || level.currentLevel == 1) // add a rotation view effect for some levels
+        {
+            offset.x += previous.x - player.parent.position.x;
+            offset.x = Mathf.Clamp(offset.x, -2.2f, 2.2f);
+            transform.Rotate(0f, -offset.x * 2.5f, 0f, Space.Self);
+
+        }
+        if (level.currentLevel == 1) 
+        {
+            offset.z += previous.z - player.parent.position.z;
+            offset.z = Mathf.Clamp(offset.z, -2.2f, 2.2f);
+            transform.Rotate(offset.z * 2.5f, 0f , 0f, Space.Self);
+        }
+
+
+        previous = player.parent.position; 
     }
 }
