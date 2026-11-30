@@ -22,15 +22,15 @@ public class CameraController : MonoBehaviour
         if (level.currentLevel == 2 || level.currentLevel == 1) // add a rotation view effect for some levels
         {
             offset.x += previous.x - player.parent.position.x;
-            offset.x = Mathf.Clamp(offset.x, -2.2f, 2.2f);
-            transform.Rotate(0f, -offset.x * 2.5f, 0f, Space.Self);
+            offset.x = Mathf.Clamp(offset.x, -1.2f, 1.2f);
+            transform.Rotate(0f, -offset.x * 4.583f, 0f, Space.Self);
 
         }
         if (level.currentLevel == 1) 
         {
             offset.z += previous.z - player.parent.position.z;
-            offset.z = Mathf.Clamp(offset.z, -2.2f, 2.2f);
-            transform.Rotate(offset.z * 2.5f, 0f , 0f, Space.Self);
+            offset.z = Mathf.Clamp(offset.z, -1.2f, 1.2f);
+            transform.Rotate(offset.z * 4.583f, 0f , 0f, Space.Self);
         }
 
 

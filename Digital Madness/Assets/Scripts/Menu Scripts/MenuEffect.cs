@@ -4,11 +4,11 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using static UnityEngine.GraphicsBuffer;
 
-public class MenuTextEffect : MonoBehaviour,
-    IPointerEnterHandler,
-    IPointerExitHandler,
-    IPointerClickHandler
+public class MenuTextEffect : MonoBehaviour
 {
+    private InputSystem_Actions controls;
+    private RectTransform objectHitBox;
+    private bool hovering;
     public enum MenuAction
     {
         None,
@@ -22,33 +22,67 @@ public class MenuTextEffect : MonoBehaviour,
     }
     public MenuAction menuAction;
     private Vector3 originalScale;
-    private Coroutine animationCoroutine;
 
     private float hoverScale = 1.1f;
     private float animationSpeed = 0.15f;
     public MenuManager menuManager;
+    
+    void Awake()
+    {
+        controls = new InputSystem_Actions();
+        objectHitBox = GetComponent<RectTransform>();
+    }
 
     void Start()
     {
         originalScale = transform.localScale;
     }
 
-    public void OnPointerEnter(PointerEventData eventData)
+    private void OnEnable()
+    {
+        controls.Enable();
+    }
+
+    private void Update()
+    {
+        Vector2 mousePos = controls.UI.Point.ReadValue<Vector2>();
+
+        if (objectHitBox.rect.Contains(objectHitBox.InverseTransformPoint(mousePos)))
+        {
+            if(controls.UI.Click.WasPressedThisFrame()) 
+            {
+                OnPointerClick();
+            };
+            hovering = true;
+            OnPointerEnter();
+        }
+        else 
+        {
+            if (hovering)
+            {
+                OnPointerExit();
+                hovering = false; 
+            }
+        }
+    }
+
+
+    public void OnPointerEnter()
     {
         Vector3 target = originalScale * hoverScale;
-        animationCoroutine = StartCoroutine(ScaleAnimation(target));
+        StartCoroutine(ScaleAnimation(target));
     }
 
-    public void OnPointerExit(PointerEventData eventData)
+    public void OnPointerExit()
     {
         Vector3 target = originalScale;
-        animationCoroutine = StartCoroutine(ScaleAnimation(target));
+        StartCoroutine(ScaleAnimation(target));
     }
 
-    public void OnPointerClick(PointerEventData eventData)
+    public void OnPointerClick()
     {
         Vector3 target = originalScale * 0.9f;
-        animationCoroutine = StartCoroutine(ScaleAnimation(target));
+        StartCoroutine(ScaleAnimation(target));
         StartCoroutine(ClickBounce());
     }
 
@@ -73,7 +107,7 @@ public class MenuTextEffect : MonoBehaviour,
         yield return new WaitForSecondsRealtime(0.1f);
 
         Vector3 target = originalScale * hoverScale;
-        animationCoroutine = StartCoroutine(ScaleAnimation(target));
+        StartCoroutine(ScaleAnimation(target));
         switch (menuAction)
         {
             case MenuAction.StartGame:
