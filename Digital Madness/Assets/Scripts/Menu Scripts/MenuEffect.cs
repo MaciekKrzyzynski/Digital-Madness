@@ -53,8 +53,11 @@ public class MenuTextEffect : MonoBehaviour
             {
                 OnPointerClick();
             };
-            hovering = true;
-            OnPointerEnter();
+            if (!hovering)
+            {
+                hovering = true;
+                OnPointerEnter();
+            }
         }
         else 
         {
