@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections;
 using Unity.VisualScripting;
+using System.Security.Cryptography;
 
 public class PlayerScript : MonoBehaviour
 {
@@ -9,32 +10,35 @@ public class PlayerScript : MonoBehaviour
     public GameObject projectilePrefab;
     public bool powerUp;
     private bool firing;
+
+    private int maxLives = 5;
+    public GameText heartsUI;
+    private int lives;
+
     private bool invincible = false;
     private bool flickerTransparant = false;
     private float invincibleTime = 2.0f;
     private float flickerTime = 0.2f;
-    private int lives = 5;
+
 
     void Awake()
     {
         controls = new InputSystem_Actions();
         GameObject cameraObject = GameObject.FindWithTag("MainCamera");
         camera = cameraObject.GetComponent<Camera>();
+        if (heartsUI == null) heartsUI = FindFirstObjectByType<GameText>();
     }
 
     private void OnEnable()
     {
         controls.Enable();
-        if (!invincible)
-        {
-            StartCoroutine(playerInvincibility());
-        }
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-       
+        lives = maxLives;
+        heartsUI.SetLives(lives);
     }
     private void Update()
     {
@@ -45,6 +49,7 @@ public class PlayerScript : MonoBehaviour
                 StartCoroutine(ProjectileInterval());
             }
         };
+
     }
     // Update is called once per frame
     void FixedUpdate()
@@ -64,8 +69,8 @@ public class PlayerScript : MonoBehaviour
     void FireProjectile()
     {
         //Create Projectile 
-        Quaternion spawnRotation = Quaternion.Euler(-90f,0f,90f);  
-        Vector3 spawnPosition = transform.position + transform.right * 1f;         
+        Quaternion spawnRotation = Quaternion.Euler(-90f, 0f, 90f);
+        Vector3 spawnPosition = transform.position + transform.right * 1f;
         Instantiate(projectilePrefab, spawnPosition, transform.rotation * spawnRotation);
         if (powerUp)
         {
@@ -81,14 +86,41 @@ public class PlayerScript : MonoBehaviour
     private IEnumerator ProjectileInterval()
     {
 
-        firing = true; 
+        firing = true;
         while (controls.Player.Attack.IsPressed())
         {
-            FireProjectile(); 
+            FireProjectile();
             yield return new WaitForSeconds(0.5f);
         }
         firing = false;
     }
+
+
+    public void TakeDamage()
+    {
+        lives--;
+        heartsUI.SetLives(lives);
+        if (lives <= 0)
+        {
+            Debug.Log("Player hit" + lives);
+            Destroy(gameObject);
+        }
+    }
+
+    void OnTriggerEnter(Collider other)
+    {
+        Debug.Log("Player trigger with " + other.name);
+
+        if (other.CompareTag("Enemy") && !invincible)
+        {
+            StartCoroutine(playerInvincibility());
+            TakeDamage();
+        }
+    }
+
+
+
+
 
     IEnumerator playerInvincibility()
     {
@@ -131,4 +163,5 @@ public class PlayerScript : MonoBehaviour
         invincible = false;
 
     }
+
 }

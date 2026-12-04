@@ -19,6 +19,7 @@ public class CameraController : MonoBehaviour
             offset = Vector3.zero;
             previous = Vector3.zero;
         }
+
         // position = above + behind, in the player's local frame
         Vector3 targetPos = player.parent.position + player.up * height - player.parent.forward * distance;
 
