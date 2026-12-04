@@ -66,7 +66,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 47f62bc7a0eeff145b0d731099f179e9, type: 3}
       propertyPath: m_Name
-      value: Enemy1Cylinder
+      value: Cylinder Enemy
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 47f62bc7a0eeff145b0d731099f179e9, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 47f62bc7a0eeff145b0d731099f179e9, type: 3}
       propertyPath: m_TagString
@@ -103,8 +107,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 30c8ace4a83fc914b8b2e031d304ae91, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyCylinder
-  rb: {fileID: 0}
-  player: {fileID: 0}
   center: {fileID: 0}
   clockwise: 1
   speed: 40

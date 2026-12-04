@@ -39,10 +39,14 @@ public class CompanionScript : MonoBehaviour
 
 
         transform.localRotation = Quaternion.Inverse(transform.parent.rotation) * FindNearestTarget() * Quaternion.Euler(0f, -90f, 0f);
+        transform.localRotation = Quaternion.Euler(0.0f, transform.localEulerAngles.y, transform.localEulerAngles.z);
+
         if (targetInRange)
         {
-            if(!firing)
-            StartCoroutine(ProjectileInterval());
+            if (!firing)
+            {
+                StartCoroutine(ProjectileInterval());
+            }
         }
         else
         {
