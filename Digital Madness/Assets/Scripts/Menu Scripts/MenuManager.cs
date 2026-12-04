@@ -19,6 +19,7 @@ public class MenuManager : MonoBehaviour
     public Material backgroundMaterial;
     private InputSystem_Actions controls;
     private bool inLevel = false;
+    public GameObject[] enemies; 
 
     private void Awake()
     {
@@ -87,6 +88,9 @@ public class MenuManager : MonoBehaviour
         enemyManager.SetActive(true);
         heartsUI.SetActive(true);
 
+        enemies[2].SetActive(false);
+        enemies[3].SetActive(false);
+        enemies[4].SetActive(false);
         turnEverythingOff(); 
         Sphere.SetActive(true);
     }
@@ -103,10 +107,13 @@ public class MenuManager : MonoBehaviour
         backgroundMaterial.SetColor("_Colour", new Color(0.452f, 0.0f, 0.452f, 1f)); //Dark Purple
         inLevel = true;
         enemyManager.SetActive(true);
+        enemies[0].SetActive(false);
+        enemies[1].SetActive(false);
         heartsUI.SetActive(true);
 
         turnEverythingOff();
         Cylinder.SetActive(true);
+
     }
 
     public void planeLevel()
@@ -120,7 +127,6 @@ public class MenuManager : MonoBehaviour
         projectilePrefab.GetComponent<ProjectileScript>().enabled = true;
         backgroundMaterial.SetColor("_Colour", new Color(0.574f, 0.66f, 0.464f, 1f)); //Light Green
         inLevel = true;
-        enemyManager.SetActive(true);
         heartsUI.SetActive(true);
 
         turnEverythingOff();

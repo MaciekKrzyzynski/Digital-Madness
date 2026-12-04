@@ -9791,6 +9791,11 @@ ParticleSystem:
         m_PostInfinity: 2
         m_RotationOrder: 4
     vectorLabel1_3: W
+--- !u!1 &134159956 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4214660686497557971, guid: 48917cce40c2da648aa6858073561ce2, type: 3}
+  m_PrefabInstance: {fileID: 8266689629982889841}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &172331464
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11293,6 +11298,12 @@ MonoBehaviour:
   heartsUI: {fileID: 365647604}
   level: {fileID: 11400000, guid: 835218dd07fef364d92f03148fb2fe9b, type: 2}
   backgroundMaterial: {fileID: 2100000, guid: ddfd57452d536e946b2c9e793610e5b6, type: 2}
+  enemies:
+  - {fileID: 680982122}
+  - {fileID: 250810763}
+  - {fileID: 134159956}
+  - {fileID: 878227780}
+  - {fileID: 1728341410}
 --- !u!224 &739302845
 RectTransform:
   m_ObjectHideFlags: 0
@@ -16197,6 +16208,11 @@ ParticleSystem:
         m_PostInfinity: 2
         m_RotationOrder: 4
     vectorLabel1_3: W
+--- !u!1 &878227780 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4214660686497557971, guid: 48917cce40c2da648aa6858073561ce2, type: 3}
+  m_PrefabInstance: {fileID: 1101656165}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &904337959 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 7079ce348b922ed41ad05f1ca4095ae4, type: 3}
@@ -37034,6 +37050,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1712989141}
   m_CullTransparentMesh: 1
+--- !u!1 &1728341410 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4214660686497557971, guid: 48917cce40c2da648aa6858073561ce2, type: 3}
+  m_PrefabInstance: {fileID: 2009455480}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1859794189
 GameObject:
   m_ObjectHideFlags: 0
