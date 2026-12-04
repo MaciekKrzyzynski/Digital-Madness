@@ -9,6 +9,8 @@ public class CompanionScript : MonoBehaviour
     private bool firing;
     private InputSystem_Actions controls;
     public GameObject projectilePrefab;
+    private bool targetInRange = false;
+
     void Awake()
     {
         controls = new InputSystem_Actions();
@@ -26,13 +28,7 @@ public class CompanionScript : MonoBehaviour
 
     private void Update()
     {
-        controls.Player.Attack.performed += ctx =>
-        {
-            if (!firing)
-            {
-                StartCoroutine(ProjectileInterval());
-            }
-        };
+
     }
 
     void FixedUpdate()
@@ -41,25 +37,61 @@ public class CompanionScript : MonoBehaviour
 
         transform.position = Vector3.MoveTowards( transform.position,transform.parent.position + (playerRotation * originalPos), speed);
 
-        transform.rotation = playerRotation;
+
+        transform.localRotation = Quaternion.Inverse(transform.parent.rotation) * FindNearestTarget() * Quaternion.Euler(0f, -90f, 0f);
+        if (targetInRange)
+        {
+            if(!firing)
+            StartCoroutine(ProjectileInterval());
+        }
+        else
+        {
+            transform.rotation = playerRotation;
+        }
     }
     void FireProjectile()
     {
         //Create Projectile 
-        Quaternion spawnRotation = Quaternion.Euler(-90f, 0f, 95f);
+
+        Quaternion spawnRotation = FindNearestTarget() * Quaternion.Euler(-90f, 0f, 0f);
         Vector3 spawnPosition = transform.position + transform.right * 0.2f;
-        Instantiate(projectilePrefab, spawnPosition, transform.rotation * spawnRotation);
+        Instantiate(projectilePrefab, spawnPosition, spawnRotation);
     }
+
+    private Quaternion FindNearestTarget()
+    {
+        targetInRange = false; 
+        Vector3 closestDir = transform.forward;
+        float closest = Mathf.Infinity;
+
+        Collider[] hit = Physics.OverlapSphere(transform.position, 10.0f);
+
+        for (int i = 0; i < hit.Length; i++)
+        {
+            if (!hit[i].CompareTag("Enemy")) continue;
+            targetInRange = true; 
+            Vector3 direction = hit[i].transform.position - transform.position;
+            float dist = direction.sqrMagnitude;
+            if (dist < closest)
+            {
+                closest = dist;
+                closestDir = direction;
+            }
+        }
+
+        return Quaternion.LookRotation(closestDir);
+    }
+
 
     private IEnumerator ProjectileInterval()
     {
 
         firing = true;
-        while (controls.Player.Attack.IsPressed())
-        {
-            FireProjectile();
+        
+        
             yield return new WaitForSeconds(0.2f);
-        }
+            FireProjectile();
+       
         firing = false;
     }
 }

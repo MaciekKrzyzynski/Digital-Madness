@@ -102,15 +102,13 @@ public class PlayerScript : MonoBehaviour
         heartsUI.SetLives(lives);
         if (lives <= 0)
         {
-            Debug.Log("Player hit" + lives);
-            Destroy(gameObject);
+           
+            gameObject.SetActive(false);
         }
     }
 
     void OnTriggerEnter(Collider other)
     {
-        Debug.Log("Player trigger with " + other.name);
-
         if (other.CompareTag("Enemy") && !invincible)
         {
             StartCoroutine(playerInvincibility());

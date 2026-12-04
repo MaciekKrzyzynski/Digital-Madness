@@ -2,8 +2,8 @@ using UnityEngine;
 
 public class EnemyCylinder : MonoBehaviour
 {
-    public Rigidbody rb;
-    public Transform player;
+    private Rigidbody rb;
+    private GameObject player;
     public Transform center;
 
     public bool clockwise = true;
@@ -26,17 +26,8 @@ public class EnemyCylinder : MonoBehaviour
     
     void Awake()
     {
-        if(rb == null) rb=GetComponent<Rigidbody>();
-        rb.GetComponent<Rigidbody>();
-        rb.useGravity = false;
-        rb.isKinematic = true;
-
-        if(player == null)
-        {
-            GameObject p = GameObject.Find("Player");
-            if (p != null) player = p.transform;
-        }
-        if (player == null) Debug.LogWarning("Enemy1Script: no player found on" + name);
+        rb = GetComponent<Rigidbody>();
+        player = GameObject.FindWithTag("Player");
 
     }
     
@@ -64,7 +55,7 @@ public class EnemyCylinder : MonoBehaviour
         float radius = startRadius;
         if(matchPlayerRadius && player != null)
         {
-            Vector3 p = player.position - Center;
+            Vector3 p = player.transform.position - Center;
             radius = (p - Vector3.Project(p, axis)).magnitude;
         }
         radius += radiusOffset;
@@ -87,7 +78,6 @@ public class EnemyCylinder : MonoBehaviour
     public void TakeHit()
     {
         lives--;
-        Debug.Log("Cylinder enemy hit " + lives);
         if (lives == 0) Destroy(gameObject);
     }
 
