@@ -9,7 +9,7 @@ public class Enemy1Script : MonoBehaviour
     public Transform player;
     public Transform center;
 
-    public float speed = 40f;
+    private float speed = 40f;
     public float turnRate = 90f;
     public float radiusOffset = 0f;
     private Vector3 dir;
@@ -21,7 +21,7 @@ public class Enemy1Script : MonoBehaviour
 
     void Awake()
     {
-
+        
         rb = GetComponent<Rigidbody>();
         rb.useGravity = false;
         rb.isKinematic = true;

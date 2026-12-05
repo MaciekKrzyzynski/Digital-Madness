@@ -13,7 +13,9 @@ public class MenuManager : MonoBehaviour
     public GameObject playerSphereAttach;
     public GameObject playerPlaneAttach;
     public GameObject projectilePrefab;
-    public Level level; 
+    public Level level;
+
+    public SpawnManager spawnManager;
 
     private void Awake()
     {
@@ -58,6 +60,8 @@ public class MenuManager : MonoBehaviour
 
         turnEverythingOff(); 
         Sphere.SetActive(true);
+
+        spawnManager.SpawnEnemies();
     }
 
     public void cylinderLevel()
@@ -71,6 +75,7 @@ public class MenuManager : MonoBehaviour
 
         turnEverythingOff();
         Cylinder.SetActive(true);
+        spawnManager.SpawnEnemies();
     }
 
     public void planeLevel()
@@ -83,6 +88,7 @@ public class MenuManager : MonoBehaviour
         projectilePrefab.GetComponent<ProjectileScript>().enabled = true;
         turnEverythingOff();
         Plane.SetActive(true);
+        spawnManager.SpawnEnemies();
     }
     public void game()
     {
