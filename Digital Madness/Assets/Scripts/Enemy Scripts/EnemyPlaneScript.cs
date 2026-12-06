@@ -36,15 +36,15 @@ public class EnemyPlaneScript : MonoBehaviour
         spawnPos = new Vector3(
             Random.Range(mapBoundsX.x, mapBoundsX.y),
             height,
-            Random.Range(mapBoundsZ.x, mapBoundsX.y));
+            Random.Range(mapBoundsZ.x, mapBoundsX.y));//spawns enemy randomly within bounds
 
         Vector3 facing = player != null? player.position - spawnPos : Vector3.forward;
         facing.y = 0;
-        if (facing.sqrMagnitude < 0.01) facing = Vector3.forward;
+        if (facing.sqrMagnitude < 0.01) facing = Vector3.forward;//starts the enemey facing towards the player when it spawns
 
         Quaternion startRot = Quaternion.LookRotation(facing.normalized, Vector3.up)
             * Quaternion.Euler(90f, 0f, 0f)
-            * Quaternion.Euler(rotationOffset);
+            * Quaternion.Euler(rotationOffset);//keeps the enemy facing towards the player throught the game
 
         transform.SetPositionAndRotation(spawnPos, startRot);
         rb.position = spawnPos;
@@ -57,16 +57,16 @@ public class EnemyPlaneScript : MonoBehaviour
     void FixedUpdate()
     {
         if (player == null) return;
-        Vector3 toPlayer = player.position - rb.position;
+        Vector3 toPlayer = player.position - rb.position;//moves enemy towards player
         toPlayer.y = 0f;
-        if (toPlayer.sqrMagnitude < 0.01f) return;
+        if (toPlayer.sqrMagnitude < 0.01f) return;//checks if player and enemy are colliding
 
         Vector3 direction = toPlayer.normalized;
 
         Vector3 newPos = rb.position + direction * moveSpeed * Time.fixedDeltaTime;
-        newPos.x = Mathf.Clamp(newPos.x, mapBoundsX.x, mapBoundsX.y);
+        newPos.x = Mathf.Clamp(newPos.x, mapBoundsX.x, mapBoundsX.y);//males sure enemy position is in bounds
         newPos.z = Mathf.Clamp(newPos.z, mapBoundsZ.x, mapBoundsZ.y);
-        rb.MovePosition(newPos);
+        rb.MovePosition(newPos);//moves in the new direction 
 
         Quaternion target = Quaternion.LookRotation(direction, Vector3.up)
                             * Quaternion.Euler(90f, 0f, 0f)

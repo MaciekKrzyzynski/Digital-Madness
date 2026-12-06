@@ -1333,11 +1333,17 @@ MonoBehaviour:
   level: {fileID: 11400000, guid: 835218dd07fef364d92f03148fb2fe9b, type: 2}
   Level1Enemy:
   - {fileID: 8318971921235135397, guid: 0e4526182222306498b70a74403b06dd, type: 3}
+  - {fileID: 8318971921235135397, guid: 0e4526182222306498b70a74403b06dd, type: 3}
+  - {fileID: 8318971921235135397, guid: 0e4526182222306498b70a74403b06dd, type: 3}
   Level2Enemy:
+  - {fileID: 4177361306889214417, guid: 77f0d64350a01fd44bfafaac71e69f25, type: 3}
+  - {fileID: 4177361306889214417, guid: 77f0d64350a01fd44bfafaac71e69f25, type: 3}
   - {fileID: 4177361306889214417, guid: 77f0d64350a01fd44bfafaac71e69f25, type: 3}
   Level3Enemy:
   - {fileID: 8833581159619822210, guid: bd1193018c6df4a488dbe59534c2976c, type: 3}
   - {fileID: 918333525022493934, guid: 3f54ab75fa9fb464fb8b37b41222663c, type: 3}
+  wavesPerLevel: 3
+  delayBetweenWaves: 2
   enemyCount: 3
 --- !u!4 &719349464
 Transform:
@@ -1396,6 +1402,7 @@ MonoBehaviour:
   projectilePrefab: {fileID: 7898811930527324598, guid: f03de8742c2e25f4199154af1f8ba9e3, type: 3}
   level: {fileID: 11400000, guid: 835218dd07fef364d92f03148fb2fe9b, type: 2}
   spawnManager: {fileID: 719349463}
+  heartsPanel: {fileID: 365647604}
 --- !u!224 &739302845
 RectTransform:
   m_ObjectHideFlags: 0

@@ -29,13 +29,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4177361306889214417}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.7071068, y: -0, z: -0, w: 0.7071067}
+  m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
   m_LocalPosition: {x: 6.3607864, y: 12.74, z: -0.65}
   m_LocalScale: {x: 0.25, y: 0.25, z: 0.25}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
 --- !u!33 &368447171221556430
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -108,13 +108,8 @@ MonoBehaviour:
   rb: {fileID: 0}
   player: {fileID: 0}
   center: {fileID: 0}
-  clockwise: 1
   speed: 40
-  radiusOffset: 0
-  cylinderAxis: {x: 1, y: 0, z: 0}
-  matchPlayerRadius: 1
-  spriteAngleOffset: 0
-  rotationOffset: {x: 0, y: 0, z: 180}
+  rotationOffset: {x: 0, y: 0, z: -180}
 --- !u!54 &1307878453705901530
 Rigidbody:
   m_ObjectHideFlags: 0

@@ -2,17 +2,16 @@ using UnityEngine;
 
 public class EnemyCylinder : MonoBehaviour
 {
-    public Rigidbody rb;
-    public Transform player;
-    public Transform center;
+    private Rigidbody rb;
+    private Transform player;
+    private Transform center;
 
-    public bool clockwise = true;
+    private bool isClockwise = true;
     public float speed = 40f;
-    public float radiusOffset = 0f;
-    public Vector3 cylinderAxis = Vector3.right;
-    public bool matchPlayerRadius = true;
+    private float radiusOffset = 13f;
+    private Vector3 cylinderAxis = Vector3.right;
+    private bool matchPlayerRadius = true;
 
-    public float spriteAngleOffset = 0f;
     public Vector3 rotationOffset = Vector3.zero;
     private int lives = 2;
     private Vector3 axis;
@@ -20,14 +19,16 @@ public class EnemyCylinder : MonoBehaviour
     private float alongAxis;
     private float startRadius;
 
+    private float minY = -20f;
+    private float maxY = 20f;
+
     Vector3 Center => center != null ? center.position : Vector3.zero;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     
     void Awake()
     {
-        if(rb == null) rb=GetComponent<Rigidbody>();
-        rb.GetComponent<Rigidbody>();
+        rb = GetComponent<Rigidbody>();
         rb.useGravity = false;
         rb.isKinematic = true;
 
@@ -36,25 +37,32 @@ public class EnemyCylinder : MonoBehaviour
             GameObject p = GameObject.Find("Player");
             if (p != null) player = p.transform;
         }
-        if (player == null) Debug.LogWarning("Enemy1Script: no player found on" + name);
-
+       
+        if (center == null)
+        {
+            GameObject m = GameObject.FindWithTag("CylinderMap");
+            if (m != null) player = m.transform;
+            Debug.LogWarning("EnemyCylinder: no map found on" + name);
+        }
     }
     
-    void Start()
+    void Start()//makes sure the enemy is facing the right way on the map and will move off in the right direction
     {
+
+        isClockwise = Random.value > 0.5f;//random number to choose which way the enemy will move - clockwise / anti-clockwise
         axis = cylinderAxis.normalized;
-        Vector3 offset = rb.position - Center;
-        Vector3 along = Vector3.Project(offset, axis);
-        Vector3 radial = offset - along;
 
-        alongAxis = Vector3.Dot(offset, axis);
-        startRadius = radial.magnitude;
+        alongAxis = Random.Range(minY, maxY);
+      
+        Vector3 reference = Mathf.Abs(Vector3.Dot(axis, Vector3.up)) > 0.9f?Vector3.right:Vector3.up;
+        Vector3 perpendicular = Vector3.ProjectOnPlane(reference, axis).normalized;
+        radialDir = Quaternion.AngleAxis(Random.Range(0f,360f), axis) * perpendicular;
 
-        radialDir = radial.sqrMagnitude > 0.0001f
-            ? radial.normalized
-            : Vector3.ProjectOnPlane(Vector3.up, axis).normalized;
+        Vector3 p = player != null ? player.position - Center : Vector3.zero;
+        startRadius = (p - Vector3.Project(p, axis)).magnitude;
 
-
+        
+        rb.position = Center + axis * alongAxis + radialDir * startRadius;
 
     }
 
@@ -69,7 +77,9 @@ public class EnemyCylinder : MonoBehaviour
         }
         radius += radiusOffset;
 
-        float sign = clockwise ? 1f : -1f;
+       
+
+        float sign = isClockwise ? 1f : -1f;
         float angle = sign * speed * Time.fixedDeltaTime;
         radialDir = (Quaternion.AngleAxis(angle, axis) * radialDir).normalized;
 
@@ -79,7 +89,7 @@ public class EnemyCylinder : MonoBehaviour
 
         Vector3 heading = Vector3.Cross(axis, radialDir) * sign;
         Quaternion rot = Quaternion.LookRotation(-radialDir, heading)
-                            * Quaternion.Euler(rotationOffset);
+                            * Quaternion.Euler(rotationOffset); //rotates onz axis for visuals
 
         rb.MoveRotation(rot);
     }

@@ -16,7 +16,7 @@ public class MenuManager : MonoBehaviour
     public Level level;
 
     public SpawnManager spawnManager;
-
+    public GameObject heartsPanel;
     private void Awake()
     {
         level.currentLevel = 0;
@@ -27,26 +27,29 @@ public class MenuManager : MonoBehaviour
         playerPlaneAttach.SetActive(false);
         projectilePrefab.GetComponent<ProjectileScript>().enabled = false;
 
+        heartsPanel.SetActive(false);
     }
     public void ShowInstructions()
     {
         turnEverythingOff(); 
         instructions.SetActive(true);
-        
+        heartsPanel.SetActive(false);
     }
 
     public void ShowMainMenu()
     {
         turnEverythingOff(); 
         mainMenu.SetActive(true);
-         
+        heartsPanel.SetActive(false);
+
     }
 
     public void showLevels()
     {
         turnEverythingOff(); 
         levels.SetActive(true);
-       
+        heartsPanel.SetActive(false);
+
     }
 
     public void sphereLevel()
@@ -62,6 +65,8 @@ public class MenuManager : MonoBehaviour
         Sphere.SetActive(true);
 
         spawnManager.SpawnEnemies();
+
+        heartsPanel.SetActive(true);
     }
 
     public void cylinderLevel()
@@ -76,6 +81,8 @@ public class MenuManager : MonoBehaviour
         turnEverythingOff();
         Cylinder.SetActive(true);
         spawnManager.SpawnEnemies();
+
+        heartsPanel.SetActive(true);
     }
 
     public void planeLevel()
@@ -89,6 +96,8 @@ public class MenuManager : MonoBehaviour
         turnEverythingOff();
         Plane.SetActive(true);
         spawnManager.SpawnEnemies();
+
+        heartsPanel.SetActive(true);
     }
     public void game()
     {
@@ -103,5 +112,11 @@ public class MenuManager : MonoBehaviour
         instructions.SetActive(false);
         levels.SetActive(false);
         mainMenu.SetActive(false);
+    }
+
+    public void NextLevel()
+    {
+        if (level.currentLevel == 1) cylinderLevel();
+        else if (level.currentLevel == 2) sphereLevel();
     }
 }
