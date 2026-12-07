@@ -23,9 +23,10 @@ public class EnemyCylinder : MonoBehaviour
     private float maxY = 20f;
 
     Vector3 Center => center != null ? center.position : Vector3.zero;
-    
+    public GameObject deathEffect;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    
+
     void Awake()
     {
         rb = GetComponent<Rigidbody>();
@@ -100,7 +101,13 @@ public class EnemyCylinder : MonoBehaviour
         bool killed = lives <= 0;
         if (ScoreScript.Instance != null)
             ScoreScript.Instance.RegisterHit(killed);
-        if (killed) Destroy(gameObject);
+        if (killed)
+        {
+
+            Instantiate(deathEffect, transform.position, Quaternion.identity);
+            Destroy(gameObject);
+
+        }
     }
 
 

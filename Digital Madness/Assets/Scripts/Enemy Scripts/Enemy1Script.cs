@@ -19,6 +19,8 @@ public class Enemy1Script : MonoBehaviour
     private Vector3 heading;
     Vector3 Center => center != null ? center.position : Vector3.zero;
 
+    public GameObject deathEffect;
+
     void Awake()
     {
         
@@ -79,7 +81,13 @@ public class Enemy1Script : MonoBehaviour
         bool killed = lives <= 0;
         if (ScoreScript.Instance != null)
             ScoreScript.Instance.RegisterHit(killed);
-        if (killed) Destroy(gameObject);
+        if (killed)
+        {
+
+            Instantiate(deathEffect, transform.position, Quaternion.identity);
+            Destroy(gameObject);
+
+        }
     }          
 
 }

@@ -14,6 +14,8 @@ public class EnemyPlaneScript : MonoBehaviour
     private Vector2 mapBoundsX = new Vector2(-17, 17);
     private Vector2 mapBoundsZ = new Vector2(-17, 17);
 
+    public GameObject deathEffect;
+
     void Awake()
     {
        
@@ -81,7 +83,15 @@ public class EnemyPlaneScript : MonoBehaviour
         bool killed = lives <= 0;
         if (ScoreScript.Instance != null)
             ScoreScript.Instance.RegisterHit(killed);
-        if (killed) Destroy(gameObject);
+        if (killed)
+        {
+            
+            Instantiate(deathEffect, transform.position, Quaternion.identity);
+            Destroy(gameObject);
+
+        }
+
+
     }
 
 }
