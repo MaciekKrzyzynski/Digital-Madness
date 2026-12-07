@@ -36,7 +36,7 @@ public class EnemyPlaneScript : MonoBehaviour
         spawnPos = new Vector3(
             Random.Range(mapBoundsX.x, mapBoundsX.y),
             height,
-            Random.Range(mapBoundsZ.x, mapBoundsX.y));//spawns enemy randomly within bounds
+            Random.Range(mapBoundsZ.x, mapBoundsZ.y));//spawns enemy randomly within bounds
 
         Vector3 facing = player != null? player.position - spawnPos : Vector3.forward;
         facing.y = 0;
@@ -78,8 +78,10 @@ public class EnemyPlaneScript : MonoBehaviour
     public void TakeHit()
     {
         lives--;
-        Debug.Log("Enemy1 hit by" + lives);
-        if (lives == 0) Destroy(gameObject);
+        bool killed = lives <= 0;
+        if (ScoreScript.Instance != null)
+            ScoreScript.Instance.RegisterHit(killed);
+        if (killed) Destroy(gameObject);
     }
 
 }

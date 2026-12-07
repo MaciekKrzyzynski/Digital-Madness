@@ -18,6 +18,7 @@ public class MenuManager : MonoBehaviour
 
     public SpawnManager spawnManager;
     public GameObject heartsPanel;
+    public GameObject scoreDisplay;
 
     private readonly Dictionary<GameObject, Pose> attachStart = new Dictionary<GameObject, Pose>();
     private Quaternion playerStartLocalRot;
@@ -37,7 +38,13 @@ public class MenuManager : MonoBehaviour
         playerPlaneAttach.SetActive(false);
         projectilePrefab.GetComponent<ProjectileScript>().enabled = false;
 
-        heartsPanel.SetActive(false);
+        SetHud(false);
+    }
+
+    void SetHud(bool visible)
+    {
+        heartsPanel.SetActive(visible);
+        scoreDisplay.SetActive(visible);
     }
 
     void PrepareLevel(GameObject attach, int levelNumber, Vector3 spawnPos) //resets the level and position of player
@@ -57,19 +64,22 @@ public class MenuManager : MonoBehaviour
 
         projectilePrefab.GetComponent<ProjectileScript>().enabled = true;
 
+      
     }
+
+
     public void ShowInstructions()
     {
         turnEverythingOff(); 
         instructions.SetActive(true);
-        heartsPanel.SetActive(false);
+        SetHud(false);
     }
 
     public void ShowMainMenu()
     {
         turnEverythingOff(); 
         mainMenu.SetActive(true);
-        heartsPanel.SetActive(false);
+        SetHud(false);
 
     }
 
@@ -77,7 +87,7 @@ public class MenuManager : MonoBehaviour
     {
         turnEverythingOff(); 
         levels.SetActive(true);
-        heartsPanel.SetActive(false);
+        SetHud(false);
 
     }
 
@@ -96,7 +106,7 @@ public class MenuManager : MonoBehaviour
 
         spawnManager.SpawnEnemies();
 
-        heartsPanel.SetActive(true);
+        SetHud(true);
     }
 
     public void cylinderLevel()
@@ -112,7 +122,7 @@ public class MenuManager : MonoBehaviour
         Cylinder.SetActive(true);
         spawnManager.SpawnEnemies();
 
-        heartsPanel.SetActive(true);
+        SetHud(true);
     }
 
     public void planeLevel()
@@ -128,7 +138,7 @@ public class MenuManager : MonoBehaviour
         Plane.SetActive(true);
         spawnManager.SpawnEnemies();
 
-        heartsPanel.SetActive(true);
+        SetHud(true);
     }
     public void game()
     {
@@ -153,7 +163,7 @@ public class MenuManager : MonoBehaviour
         playerPlaneAttach.SetActive(false);
         projectilePrefab.GetComponent<ProjectileScript>().enabled = false;
 
-        heartsPanel.SetActive(false);
+        SetHud(false);
 
         turnEverythingOff();
         levels.SetActive(true);

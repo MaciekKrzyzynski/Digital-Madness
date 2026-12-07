@@ -76,8 +76,10 @@ public class Enemy1Script : MonoBehaviour
    public void TakeHit()
     {
         lives--;
-        Debug.Log("Enemy1 hit by" + lives);
-        if (lives == 0) Destroy(gameObject);
+        bool killed = lives <= 0;
+        if (ScoreScript.Instance != null)
+            ScoreScript.Instance.RegisterHit(killed);
+        if (killed) Destroy(gameObject);
     }          
 
 }

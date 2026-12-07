@@ -97,8 +97,10 @@ public class EnemyCylinder : MonoBehaviour
     public void TakeHit()
     {
         lives--;
-        Debug.Log("Cylinder enemy hit " + lives);
-        if (lives == 0) Destroy(gameObject);
+        bool killed = lives <= 0;
+        if (ScoreScript.Instance != null)
+            ScoreScript.Instance.RegisterHit(killed);
+        if (killed) Destroy(gameObject);
     }
 
 
