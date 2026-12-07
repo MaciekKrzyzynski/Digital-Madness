@@ -97,10 +97,9 @@ public class SpawnManager : MonoBehaviour
     void GameOver() //if the game is over stops the enemies from spawning
     { 
         gameOver = true;
+        spawned = false;
         Debug.Log("Waves cleared you won the game!!");
-
-        if (level.currentLevel < 3)
-            StartCoroutine(GoToNextLevel());
+        StartCoroutine(GoToNextLevel());
     }
 
     IEnumerator GoToNextLevel()

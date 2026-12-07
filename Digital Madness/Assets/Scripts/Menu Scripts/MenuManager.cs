@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class MenuManager : MonoBehaviour
@@ -17,8 +18,17 @@ public class MenuManager : MonoBehaviour
 
     public SpawnManager spawnManager;
     public GameObject heartsPanel;
+
+    private readonly Dictionary<GameObject, Pose> attachStart = new Dictionary<GameObject, Pose>();
+    private Quaternion playerStartLocalRot;
+
     private void Awake()
     {
+        foreach (var a in new[] { playerCylinderAttach, playerSphereAttach, playerPlaneAttach })
+            attachStart[a] = new Pose(a.transform.position, a.transform.rotation);
+
+        playerStartLocalRot = Player.transform.localRotation;
+
         level.currentLevel = 0;
         Cylinder.SetActive(false);
         Sphere.SetActive(false);
@@ -28,6 +38,25 @@ public class MenuManager : MonoBehaviour
         projectilePrefab.GetComponent<ProjectileScript>().enabled = false;
 
         heartsPanel.SetActive(false);
+    }
+
+    void PrepareLevel(GameObject attach, int levelNumber, Vector3 spawnPos) //resets the level and position of player
+    {
+        level.currentLevel = levelNumber;
+
+        attach.SetActive(true);
+        Pose p = attachStart[attach];
+        attach.transform.SetPositionAndRotation(p.position, p.rotation);
+
+        Player.SetActive(true);
+        Player.transform.SetParent(attach.transform, false);
+        Player.transform.localRotation = playerStartLocalRot;
+        Player.transform.position = spawnPos;
+
+        var rb = Player.GetComponent<Rigidbody>();
+
+        projectilePrefab.GetComponent<ProjectileScript>().enabled = true;
+
     }
     public void ShowInstructions()
     {
@@ -54,6 +83,7 @@ public class MenuManager : MonoBehaviour
 
     public void sphereLevel()
     {
+        PrepareLevel(playerCylinderAttach, 3, new Vector3(0f, 18f, 0f));
         level.currentLevel = 3;
         Player.SetActive(true);
         Player.transform.SetParent(playerSphereAttach.transform, true);
@@ -71,13 +101,13 @@ public class MenuManager : MonoBehaviour
 
     public void cylinderLevel()
     {
+        PrepareLevel(playerCylinderAttach, 2, new Vector3(0f, 13f, 0f));
         level.currentLevel = 2;
         Player.SetActive(true);
         Player.transform.SetParent(playerCylinderAttach.transform, true);
         Player.transform.parent.gameObject.SetActive(true);
         Player.transform.position = new Vector3(0.0f, 13.0f, 0.0f);
         projectilePrefab.GetComponent<ProjectileScript>().enabled = true;
-
         turnEverythingOff();
         Cylinder.SetActive(true);
         spawnManager.SpawnEnemies();
@@ -87,6 +117,7 @@ public class MenuManager : MonoBehaviour
 
     public void planeLevel()
     {
+        PrepareLevel(playerPlaneAttach,1 ,new Vector3 (0f,1f,0f));
         level.currentLevel = 1;
         Player.SetActive(true);
         Player.transform.SetParent(playerPlaneAttach.transform, true);
@@ -116,7 +147,15 @@ public class MenuManager : MonoBehaviour
 
     public void NextLevel()
     {
-        if (level.currentLevel == 1) cylinderLevel();
-        else if (level.currentLevel == 2) sphereLevel();
+        level.currentLevel = 0;
+        playerCylinderAttach.SetActive(false);
+        playerSphereAttach.SetActive(false);
+        playerPlaneAttach.SetActive(false);
+        projectilePrefab.GetComponent<ProjectileScript>().enabled = false;
+
+        heartsPanel.SetActive(false);
+
+        turnEverythingOff();
+        levels.SetActive(true);
     }
 }
