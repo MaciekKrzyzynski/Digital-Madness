@@ -18,7 +18,6 @@ Shader "Unlit/Grid"
             HLSLPROGRAM
             #pragma vertex vert
             #pragma fragment frag
-
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
 
             struct appdata
@@ -58,7 +57,7 @@ Shader "Unlit/Grid"
                 {
                     for (int j = 0; j < 2; j++) // Do for both Axis
                     {
-                        result += 1.0 - smoothstep(0.0, _GridLineThickness, abs(t_uv[j] - i));
+                        result += 1.0 - smoothstep(_GridLineThickness, _GridLineThickness, abs(t_uv[j] - i));
                     }
                 }
 
