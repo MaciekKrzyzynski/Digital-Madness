@@ -24,6 +24,8 @@ public class Enemy2Script : MonoBehaviour
 
     Vector3 Center => center != null ? center.position : Vector3.zero;
 
+    public GameObject deathEffect;
+
     void Awake()
     {
 
@@ -52,6 +54,8 @@ public class Enemy2Script : MonoBehaviour
         axis.Normalize();
 
         axis = Quaternion.AngleAxis(Random.Range(0f, 360f), dir) * axis;
+
+        heading = Vector3.ProjectOnPlane(Vector3.forward, dir).normalized;
         }
 
     // Update is called once per frame
@@ -81,8 +85,16 @@ public class Enemy2Script : MonoBehaviour
     public void TakeHit()
     {
         lives--;
-        Debug.Log("Enemy2 hit by" + lives);
-        if (lives == 0) Destroy(gameObject);
+        bool killed = lives <= 0;
+        if (ScoreScript.Instance != null)
+            ScoreScript.Instance.RegisterHit(killed);
+        if (killed)
+        {
+
+            Instantiate(deathEffect, transform.position, Quaternion.identity);
+            Destroy(gameObject);
+
+        }
     }
 }
 

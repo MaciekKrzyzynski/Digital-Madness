@@ -35,7 +35,7 @@ public class CompanionScript : MonoBehaviour
     {
         playerRotation = Quaternion.Slerp(playerRotation, transform.parent.rotation, speed * Time.deltaTime);
 
-        transform.position = Vector3.MoveTowards( transform.position,transform.parent.position + (playerRotation * originalPos), speed);
+        transform.position = Vector3.MoveTowards(transform.position, transform.parent.position + (playerRotation * originalPos), speed);
 
 
         transform.localRotation = Quaternion.Inverse(transform.parent.rotation) * FindNearestTarget() * Quaternion.Euler(0f, -90f, 0f);
@@ -64,7 +64,7 @@ public class CompanionScript : MonoBehaviour
 
     private Quaternion FindNearestTarget()
     {
-        targetInRange = false; 
+        targetInRange = false;
         Vector3 closestDir = transform.forward;
         float closest = Mathf.Infinity;
 
@@ -73,7 +73,7 @@ public class CompanionScript : MonoBehaviour
         for (int i = 0; i < hit.Length; i++)
         {
             if (!hit[i].CompareTag("Enemy")) continue;
-            targetInRange = true; 
+            targetInRange = true;
             Vector3 direction = hit[i].transform.position - transform.position;
             float dist = direction.sqrMagnitude;
             if (dist < closest)
@@ -89,13 +89,9 @@ public class CompanionScript : MonoBehaviour
 
     private IEnumerator ProjectileInterval()
     {
-
         firing = true;
-        
-        
-            yield return new WaitForSeconds(0.2f);
-            FireProjectile();
-       
+        yield return new WaitForSeconds(0.2f);
+        FireProjectile();
         firing = false;
     }
 }

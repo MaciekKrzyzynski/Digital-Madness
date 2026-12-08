@@ -14,7 +14,10 @@ public class ProjectileScript : MonoBehaviour
     public float speed = 10;
     public Level level;
 
+
     Vector3 normal;
+
+    private int myLevel;
 
     // Plane
     Quaternion rotation = Quaternion.identity;
@@ -31,17 +34,19 @@ public class ProjectileScript : MonoBehaviour
     {
         rb = GetComponent<Rigidbody>();
 
+        myLevel = level.currentLevel;
         if (level.currentLevel == 1)
         {
             planeSurface = GameObject.FindWithTag("PlaneMap");
             player = GameObject.FindWithTag("Player");
-            rotation = player.transform.rotation * Quaternion.Euler(90.0f, 0.0f, 90.0f);
+            rotation = transform.rotation;
+
         }
-        else if (level.currentLevel == 2)
+        else if (myLevel == 2)
         {
             CylinderSurface = GameObject.FindWithTag("CylinderMap");
         }
-        else if (level.currentLevel == 3)
+        else if (myLevel == 3)
         {
             sphereSurface = GameObject.FindWithTag("SphereMap");
         }
@@ -57,14 +62,14 @@ public class ProjectileScript : MonoBehaviour
 
     void Start()
     {
-        if (level.currentLevel == 2)
+        if (myLevel == 2)
         {
             Vector3 CylinderOffset = rb.position - CylinderSurface.transform.position;
             CylinderOffset.x = 0f;
             CylinderRadius = CylinderOffset.magnitude;
             CylinderLastNormal = CylinderOffset.normalized;
         }
-        else if (level.currentLevel == 3)
+        else if (myLevel == 3)
         {
             Vector3 SphereOffset = rb.position - sphereSurface.transform.position;
             SphereRadius = SphereOffset.magnitude;
@@ -74,11 +79,12 @@ public class ProjectileScript : MonoBehaviour
 
     void FixedUpdate()
     {
-        if (level.currentLevel == 0)
+
+        if (myLevel == 0)
         {
             Destroy(gameObject);
         }
-        if (level.currentLevel == 1)
+        else if (myLevel == 1)
         {
             if (planeSurface == null)
             {
@@ -93,7 +99,7 @@ public class ProjectileScript : MonoBehaviour
             rb.linearVelocity = -transform.up * speed;
             rb.MoveRotation(rotation);
         }
-        else if (level.currentLevel == 2)
+        else if (myLevel == 2)
         {
             if (CylinderSurface == null)
             {
@@ -119,7 +125,7 @@ public class ProjectileScript : MonoBehaviour
             rb.MoveRotation(rot);
             CylinderLastNormal = normal;
         }
-        else if (level.currentLevel == 3)
+        else if (myLevel == 3)
         {
             if (sphereSurface == null)
             {

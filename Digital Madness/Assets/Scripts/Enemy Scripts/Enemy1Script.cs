@@ -9,7 +9,7 @@ public class Enemy1Script : MonoBehaviour
     public Transform player;
     public Transform center;
 
-    public float speed = 40f;
+    private float speed = 40f;
     public float turnRate = 90f;
     public float radiusOffset = 0f;
     private Vector3 dir;
@@ -19,9 +19,11 @@ public class Enemy1Script : MonoBehaviour
     private Vector3 heading;
     Vector3 Center => center != null ? center.position : Vector3.zero;
 
+    public GameObject deathEffect;
+
     void Awake()
     {
-
+        
         rb = GetComponent<Rigidbody>();
         rb.useGravity = false;
         rb.isKinematic = true;
@@ -76,8 +78,16 @@ public class Enemy1Script : MonoBehaviour
    public void TakeHit()
     {
         lives--;
-        Debug.Log("Enemy1 hit by" + lives);
-        if (lives == 0) Destroy(gameObject);
+        bool killed = lives <= 0;
+        if (ScoreScript.Instance != null)
+            ScoreScript.Instance.RegisterHit(killed);
+        if (killed)
+        {
+
+            Instantiate(deathEffect, transform.position, Quaternion.identity);
+            Destroy(gameObject);
+
+        }
     }          
 
 }

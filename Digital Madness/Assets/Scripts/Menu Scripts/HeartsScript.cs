@@ -28,9 +28,9 @@ public class GameText : MonoBehaviour
             rt.sizeDelta = new Vector2(heartsSize, heartsSize);
             rt.anchoredPosition = new Vector2(i*(heartsSize + spacing), 0f);
         }
-        if (fullHeart == null) fullHeart = hearts[0].sprite;
+        if (fullHeart == null) fullHeart = hearts[0].sprite; //draws the hearts on screen and puts space between each heart
     }
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+
     public void SetLives(int lives)
     {
         Debug.Log("Setlives " + lives);
@@ -39,7 +39,7 @@ public class GameText : MonoBehaviour
             bool alive = i < lives;
             if (emptyHeart != null)
             {
-                hearts[i].sprite = alive ? fullHeart : emptyHeart;
+                hearts[i].sprite = alive ? fullHeart : emptyHeart; //sets the player lives to the current lives
             }
             else
                 hearts[i].enabled = alive;
