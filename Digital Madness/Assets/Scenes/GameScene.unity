@@ -228,7 +228,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AudioManager
   musicSource: {fileID: 1982789800}
+  sfxSource: {fileID: 1729608243}
   menuBackgroundMusic: {fileID: 8300000, guid: 960314c12bc17b64d8a9642d79ba9db3, type: 3}
+  level1: {fileID: 8300000, guid: feb7cb7235dbf634b85944ef8cca2c97, type: 3}
+  level2: {fileID: 8300000, guid: b55f21de36999de4fa918373e61d5696, type: 3}
+  level3: {fileID: 8300000, guid: b9b5c425d6066014889bd933bf586c98, type: 3}
+  buttonPress: {fileID: 8300000, guid: cb596390943d2f544898ffb2f3ed13a8, type: 3}
+  shootSound: {fileID: 8300000, guid: e920bde3ababdd0498771b4c4d3cfc67, type: 3}
+  playerDeath: {fileID: 8300000, guid: 6621e3e2a27142c4f87e3f619f641ae9, type: 3}
+  enemyDeath: {fileID: 8300000, guid: 32edddb09b56d4b4d8aeede48c1fb08d, type: 3}
 --- !u!4 &166500885
 Transform:
   m_ObjectHideFlags: 0
@@ -243,6 +251,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1982789801}
+  - {fileID: 1729608244}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &179117878
@@ -926,6 +935,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuTextEffect
   menuAction: 3
+  audioManager: {fileID: 166500884}
   menuManager: {fileID: 739302844}
 --- !u!114 &596119574
 MonoBehaviour:
@@ -1145,6 +1155,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuTextEffect
   menuAction: 4
+  audioManager: {fileID: 166500884}
   menuManager: {fileID: 739302844}
 --- !u!114 &709358414
 MonoBehaviour:
@@ -6581,6 +6592,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuTextEffect
   menuAction: 5
+  audioManager: {fileID: 166500884}
   menuManager: {fileID: 739302844}
 --- !u!114 &1214395683
 MonoBehaviour:
@@ -7115,6 +7127,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuTextEffect
   menuAction: 6
+  audioManager: {fileID: 166500884}
   menuManager: {fileID: 739302844}
 --- !u!114 &1647694997
 MonoBehaviour:
@@ -7404,6 +7417,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuTextEffect
   menuAction: 2
+  audioManager: {fileID: 166500884}
   menuManager: {fileID: 739302844}
 --- !u!114 &1712989144
 MonoBehaviour:
@@ -7505,6 +7519,135 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1712989141}
   m_CullTransparentMesh: 1
+--- !u!1 &1729608242
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1729608244}
+  - component: {fileID: 1729608243}
+  m_Layer: 0
+  m_Name: SoundEffects
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!82 &1729608243
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1729608242}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: cb596390943d2f544898ffb2f3ed13a8, type: 3}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!4 &1729608244
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1729608242}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -252.6618, y: -7.76311, z: -469.66183}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 166500885}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1859794189
 GameObject:
   m_ObjectHideFlags: 0
@@ -7932,6 +8075,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ff60f7e2e96df2d4d97676379ceb0bdc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerScript
+  audioManager: {fileID: 166500884}
   projectilePrefab: {fileID: 7898811930527324598, guid: f03de8742c2e25f4199154af1f8ba9e3, type: 3}
   powerUp: 0
 --- !u!1 &1974094281
@@ -8251,6 +8395,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuTextEffect
   menuAction: 1
+  audioManager: {fileID: 166500884}
   menuManager: {fileID: 739302844}
 --- !u!114 &1998499393
 MonoBehaviour:

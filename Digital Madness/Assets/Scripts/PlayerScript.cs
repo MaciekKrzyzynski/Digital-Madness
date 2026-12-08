@@ -6,6 +6,7 @@ public class PlayerScript : MonoBehaviour
 {
     private InputSystem_Actions controls;
     private Camera camera;
+    public AudioManager audioManager;
     public GameObject projectilePrefab;
     public bool powerUp;
     private bool firing;
@@ -55,6 +56,7 @@ public class PlayerScript : MonoBehaviour
 
     void FireProjectile()
     {
+        audioManager.PlayShoot();
         //Create Projectile 
         Quaternion spawnRotation = Quaternion.Euler(-90f,0f,90f);  
         Vector3 spawnPosition = transform.position + transform.right * 1f;         

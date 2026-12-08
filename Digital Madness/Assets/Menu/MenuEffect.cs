@@ -20,6 +20,7 @@ public class MenuTextEffect : MonoBehaviour,
         Cylinder
     }
     public MenuAction menuAction;
+    public AudioManager audioManager;
     private Vector3 originalScale;
     private Coroutine animationCoroutine;
 
@@ -68,7 +69,7 @@ public class MenuTextEffect : MonoBehaviour,
 
     IEnumerator ClickBounce()
     {
-        //Srink
+        audioManager.clickButton();
         yield return new WaitForSecondsRealtime(0.1f);
 
         Vector3 target = originalScale * hoverScale;
@@ -93,10 +94,12 @@ public class MenuTextEffect : MonoBehaviour,
 
             case MenuAction.Sphere:
                 menuManager.sphereLevel();
+                audioManager.level2Music();
                 break;
 
             case MenuAction.Cylinder:
                 menuManager.cylinderLevel();
+                audioManager.level3Music();
                 break;
         }
     }
