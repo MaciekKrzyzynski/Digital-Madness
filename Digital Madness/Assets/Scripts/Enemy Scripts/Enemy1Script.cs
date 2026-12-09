@@ -14,7 +14,7 @@ public class Enemy1Script : MonoBehaviour
     public float radiusOffset = 0f;
     private Vector3 dir;
     public float spriteAngleOffset = 0f;
-    private int lives = 2;
+    private float lives = 2;
 
     private Vector3 heading;
     Vector3 Center => center != null ? center.position : Vector3.zero;
@@ -75,9 +75,9 @@ public class Enemy1Script : MonoBehaviour
     }
 
 
-   public void TakeHit()
+   public void TakeHit(float dmg)
     {
-        lives--;
+        lives -= dmg;
         bool killed = lives <= 0;
         if (ScoreScript.Instance != null)
             ScoreScript.Instance.RegisterHit(killed);
@@ -88,6 +88,17 @@ public class Enemy1Script : MonoBehaviour
             Destroy(gameObject);
 
         }
-    }          
+    }
+    void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Projectile"))
+        {
+            TakeHit(1.0f);
+        }
+        else if (other.CompareTag("MiniProjectile"))
+        {
+            TakeHit(0.1f);
+        }
+    }
 
 }

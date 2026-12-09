@@ -148,10 +148,7 @@ public class ProjectileScript : MonoBehaviour
     }
     void OnTriggerEnter(Collider other)
     {
-        other.gameObject.SendMessageUpwards("TakeHit", SendMessageOptions.DontRequireReceiver);
-
         if (other.CompareTag("Enemy"))
             Destroy(gameObject);
-
     }
 }

@@ -9,7 +9,7 @@ public class EnemyPlaneScript : MonoBehaviour
     public float moveSpeed = 4f;
     private float turnSpeed = 360f;
     public Vector3 rotationOffset = Vector3.zero;
-    private int lives = 2;
+    private float lives = 2;
 
     private Vector2 mapBoundsX = new Vector2(-17, 17);
     private Vector2 mapBoundsZ = new Vector2(-17, 17);
@@ -18,11 +18,11 @@ public class EnemyPlaneScript : MonoBehaviour
 
     void Awake()
     {
-       
+
         rb = GetComponent<Rigidbody>();
         rb.useGravity = false;
         rb.isKinematic = true;
-        if(player == null)
+        if (player == null)
         {
             GameObject p = GameObject.FindWithTag("Player");
             if (p == null) p = GameObject.Find("Player");
@@ -40,7 +40,7 @@ public class EnemyPlaneScript : MonoBehaviour
             height,
             Random.Range(mapBoundsZ.x, mapBoundsZ.y));//spawns enemy randomly within bounds
 
-        Vector3 facing = player != null? player.position - spawnPos : Vector3.forward;
+        Vector3 facing = player != null ? player.position - spawnPos : Vector3.forward;
         facing.y = 0;
         if (facing.sqrMagnitude < 0.01) facing = Vector3.forward;//starts the enemey facing towards the player when it spawns
 
@@ -77,15 +77,15 @@ public class EnemyPlaneScript : MonoBehaviour
     }
 
 
-    public void TakeHit()
+    public void TakeHit(float dmg)
     {
-        lives--;
+        lives -= dmg;
         bool killed = lives <= 0;
         if (ScoreScript.Instance != null)
             ScoreScript.Instance.RegisterHit(killed);
         if (killed)
         {
-            
+
             Instantiate(deathEffect, transform.position, Quaternion.identity);
             Destroy(gameObject);
 
@@ -93,5 +93,15 @@ public class EnemyPlaneScript : MonoBehaviour
 
 
     }
-
+    void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Projectile"))
+        {
+            TakeHit(1.0f);
+        }
+        else if (other.CompareTag("MiniProjectile"))
+        {
+            TakeHit(0.1f);
+        }
+    }
 }

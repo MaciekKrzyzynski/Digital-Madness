@@ -13,7 +13,7 @@ public class EnemyCylinder : MonoBehaviour
     private bool matchPlayerRadius = true;
 
     public Vector3 rotationOffset = Vector3.zero;
-    private int lives = 2;
+    private float lives = 2;
     private Vector3 axis;
     private Vector3 radialDir;
     private float alongAxis;
@@ -95,9 +95,9 @@ public class EnemyCylinder : MonoBehaviour
         rb.MoveRotation(rot);
     }
 
-    public void TakeHit()
+    public void TakeHit(float dmg)
     {
-        lives--;
+        lives-= dmg;
         bool killed = lives <= 0;
         if (ScoreScript.Instance != null)
             ScoreScript.Instance.RegisterHit(killed);
@@ -110,5 +110,15 @@ public class EnemyCylinder : MonoBehaviour
         }
     }
 
-
+    void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Projectile"))
+        {
+            TakeHit(1.0f);
+        }
+        else if (other.CompareTag("MiniProjectile"))
+        {
+            TakeHit(0.1f);
+        }
+    }
 }

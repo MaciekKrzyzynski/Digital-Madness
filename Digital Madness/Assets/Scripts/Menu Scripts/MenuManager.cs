@@ -93,21 +93,21 @@ public class MenuManager : MonoBehaviour
 
     public void ShowInstructions()
     {
-        
+        SetHud(false);
         turnEverythingOff(); 
         instructions.SetActive(true);
     }
 
     public void ShowMainMenu()
     {
-        
+        SetHud(false);
         turnEverythingOff(); 
         mainMenu.SetActive(true);
     }
 
     public void showLevels()
     {
-    
+        SetHud(false);
         turnEverythingOff(); 
         levels.SetActive(true);
     }

@@ -20,7 +20,7 @@ public class Enemy2Script : MonoBehaviour
     private Vector3 dir;
     private Vector3 axis;
     private Vector3 heading;
-    public int lives = 2;
+    public float lives = 2;
 
     Vector3 Center => center != null ? center.position : Vector3.zero;
 
@@ -82,9 +82,9 @@ public class Enemy2Script : MonoBehaviour
         rb.MoveRotation(rot);
    }
 
-    public void TakeHit()
+    public void TakeHit(float dmg)
     {
-        lives--;
+        lives-= dmg;
         bool killed = lives <= 0;
         if (ScoreScript.Instance != null)
             ScoreScript.Instance.RegisterHit(killed);
@@ -94,6 +94,17 @@ public class Enemy2Script : MonoBehaviour
             Instantiate(deathEffect, transform.position, Quaternion.identity);
             Destroy(gameObject);
 
+        }
+    }
+    void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Projectile"))
+        {
+            TakeHit(1.0f);
+        }
+        else if (other.CompareTag("MiniProjectile"))
+        {
+            TakeHit(0.1f);
         }
     }
 }
