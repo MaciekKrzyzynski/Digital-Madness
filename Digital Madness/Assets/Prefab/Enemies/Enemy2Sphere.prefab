@@ -10,15 +10,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 47f62bc7a0eeff145b0d731099f179e9, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.1
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 47f62bc7a0eeff145b0d731099f179e9, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.1
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 47f62bc7a0eeff145b0d731099f179e9, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.1
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 47f62bc7a0eeff145b0d731099f179e9, type: 3}
       propertyPath: m_LocalPosition.x
@@ -133,6 +133,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Enemy2Script
   player: {fileID: 0}
   center: {fileID: 0}
+  audioManager: {fileID: 0}
   orbitSpeed: 30
   axisSpinSpeed: 10
   spriteAngleOffset: 0

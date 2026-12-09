@@ -27,6 +27,7 @@ public class MenuManager : MonoBehaviour
     private readonly Dictionary<GameObject, Pose> attachStart = new Dictionary<GameObject, Pose>();
     private Quaternion playerStartLocalRot;
 
+
     private void Awake()
     {
         controls = new InputSystem_Actions();
@@ -149,6 +150,7 @@ public class MenuManager : MonoBehaviour
         spawnManager.SpawnEnemies();
 
         SetHud(true);
+
     }
 
     public void planeLevel()
@@ -164,6 +166,7 @@ public class MenuManager : MonoBehaviour
         backgroundMaterial.SetColor("_Colour", new Color(0.574f, 0.66f, 0.464f, 1f)); //Light Green
         inLevel = true;
         enemyManager.SetActive(true);
+
         turnEverythingOff();
         Plane.SetActive(true);
         spawnManager.SpawnEnemies();

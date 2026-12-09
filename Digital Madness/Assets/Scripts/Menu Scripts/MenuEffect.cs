@@ -21,6 +21,7 @@ public class MenuTextEffect : MonoBehaviour
         Plane
     }
     public MenuAction menuAction;
+    public AudioManager audioManager;
     private Vector3 originalScale;
 
     private float hoverScale = 1.1f;
@@ -106,6 +107,7 @@ public class MenuTextEffect : MonoBehaviour
 
     IEnumerator ClickBounce()
     {
+        audioManager.clickButton();
         //Shrink
         yield return new WaitForSecondsRealtime(0.1f);
 
@@ -131,14 +133,17 @@ public class MenuTextEffect : MonoBehaviour
 
             case MenuAction.Sphere:
                 menuManager.sphereLevel();
+                audioManager.level2Music();
                 break;
 
             case MenuAction.Cylinder:
                 menuManager.cylinderLevel();
+                audioManager.level3Music();
                 break;
 
             case MenuAction.Plane:
                 menuManager.planeLevel();
+                audioManager.level1Music();
                 break;
         }
     }

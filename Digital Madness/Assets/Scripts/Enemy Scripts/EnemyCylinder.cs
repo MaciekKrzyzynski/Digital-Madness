@@ -5,7 +5,7 @@ public class EnemyCylinder : MonoBehaviour
     private Rigidbody rb;
     private Transform player;
     private Transform center;
-
+    private AudioManager audioManager;
     private bool isClockwise = true;
     public float speed = 40f;
     private float radiusOffset = 13f;
@@ -13,7 +13,7 @@ public class EnemyCylinder : MonoBehaviour
     private bool matchPlayerRadius = true;
 
     public Vector3 rotationOffset = Vector3.zero;
-    private int lives = 2;
+    private float lives = 2;
     private Vector3 axis;
     private Vector3 radialDir;
     private float alongAxis;
@@ -32,7 +32,7 @@ public class EnemyCylinder : MonoBehaviour
         rb = GetComponent<Rigidbody>();
         rb.useGravity = false;
         rb.isKinematic = true;
-
+        audioManager = GameObject.FindWithTag("AudioManager").GetComponent<AudioManager>();
         if (player == null)
         {
             GameObject p = GameObject.Find("Player");
@@ -95,20 +95,30 @@ public class EnemyCylinder : MonoBehaviour
         rb.MoveRotation(rot);
     }
 
-    public void TakeHit()
+    public void TakeHit(float dmg)
     {
-        lives--;
+        lives -= dmg;
         bool killed = lives <= 0;
         if (ScoreScript.Instance != null)
             ScoreScript.Instance.RegisterHit(killed);
         if (killed)
         {
-
+            audioManager.enemyDies();
             Instantiate(deathEffect, transform.position, Quaternion.identity);
             Destroy(gameObject);
 
         }
     }
 
-
+    void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Projectile"))
+        {
+            TakeHit(1.0f);
+        }
+        else if (other.CompareTag("MiniProjectile"))
+        {
+            TakeHit(0.1f);
+        }
+    }
 }

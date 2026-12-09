@@ -8,6 +8,9 @@ TagManager:
   - SphereMap
   - PlaneMap
   - Enemy
+  - Projectile
+  - MiniProjectile
+  - AudioManager
   layers:
   - Default
   - TransparentFX

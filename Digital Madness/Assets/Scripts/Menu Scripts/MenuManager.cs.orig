@@ -21,12 +21,15 @@ public class MenuManager : MonoBehaviour
     public Material backgroundMaterial;
     private InputSystem_Actions controls;
     private bool inLevel = false;
-
+<<<<<<< HEAD
     public SpawnManager spawnManager;
  
 
     private readonly Dictionary<GameObject, Pose> attachStart = new Dictionary<GameObject, Pose>();
     private Quaternion playerStartLocalRot;
+=======
+    public GameObject[] enemies; 
+>>>>>>> kirsten
 
     private void Awake()
     {
@@ -126,7 +129,14 @@ public class MenuManager : MonoBehaviour
         backgroundMaterial.SetColor("_Colour", new Color(0.367f, 0.012f, 0.50f, 1f)); //Purple
         inLevel = true;
         enemyManager.SetActive(true);
+<<<<<<< HEAD
+=======
+        heartsUI.SetActive(true);
 
+        enemies[2].SetActive(false);
+        enemies[3].SetActive(false);
+        enemies[4].SetActive(false);
+>>>>>>> kirsten
         turnEverythingOff(); 
         Sphere.SetActive(true);
         spawnManager.SpawnEnemies();
@@ -146,12 +156,21 @@ public class MenuManager : MonoBehaviour
         backgroundMaterial.SetColor("_Colour", new Color(0.452f, 0.0f, 0.452f, 1f)); //Dark Purple
         inLevel = true;
         enemyManager.SetActive(true);
+<<<<<<< HEAD
         turnEverythingOff();
         Cylinder.SetActive(true);
         spawnManager.SpawnEnemies();
 
         SetHud(true);
+=======
+        enemies[0].SetActive(false);
+        enemies[1].SetActive(false);
+        heartsUI.SetActive(true);
 
+        turnEverythingOff();
+        Cylinder.SetActive(true);
+
+>>>>>>> kirsten
     }
 
     public void planeLevel()
@@ -166,8 +185,12 @@ public class MenuManager : MonoBehaviour
         projectilePrefab.GetComponent<ProjectileScript>().enabled = true;
         backgroundMaterial.SetColor("_Colour", new Color(0.574f, 0.66f, 0.464f, 1f)); //Light Green
         inLevel = true;
+<<<<<<< HEAD
         enemyManager.SetActive(true);
+=======
+        heartsUI.SetActive(true);
 
+>>>>>>> kirsten
         turnEverythingOff();
         Plane.SetActive(true);
         spawnManager.SpawnEnemies();
