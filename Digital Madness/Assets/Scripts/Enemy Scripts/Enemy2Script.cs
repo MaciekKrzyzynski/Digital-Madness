@@ -8,6 +8,7 @@ public class Enemy2Script : MonoBehaviour
 
     public Transform player;
     public Transform center;
+    public AudioManager audioManager;
     private float fallbackRadius = 9.5f;
     private float radiusOffset = 0f;
     public float orbitSpeed = 30f;
@@ -28,12 +29,12 @@ public class Enemy2Script : MonoBehaviour
 
     void Awake()
     {
-
+        audioManager = GameObject.FindWithTag("AudioManager").GetComponent<AudioManager>();
         rb = GetComponent<Rigidbody>();
         rb.useGravity = false;
         rb.isKinematic = true;
 
-        if(player == null)
+        if (player == null)
         {
             GameObject p = GameObject.Find("Player");
             if (p != null) player = p.transform;
@@ -56,7 +57,7 @@ public class Enemy2Script : MonoBehaviour
         axis = Quaternion.AngleAxis(Random.Range(0f, 360f), dir) * axis;
 
         heading = Vector3.ProjectOnPlane(Vector3.forward, dir).normalized;
-        }
+    }
 
     // Update is called once per frame
     void FixedUpdate()
@@ -71,7 +72,7 @@ public class Enemy2Script : MonoBehaviour
         axis = Quaternion.AngleAxis(axisSpinSpeed * Time.fixedDeltaTime, Vector3.up) * axis;
         axis = Vector3.ProjectOnPlane(axis, dir).normalized;
 
-        rb.MovePosition(Center + dir *radius);
+        rb.MovePosition(Center + dir * radius);
 
         //angleValue += orbitSpeed * Time.fixedDeltaTime;
         //float rad = angleValue * Mathf.Deg2Rad;
@@ -80,17 +81,18 @@ public class Enemy2Script : MonoBehaviour
         heading = Vector3.ProjectOnPlane(heading, dir).normalized;
         Quaternion rot = Quaternion.LookRotation(-dir, heading) * Quaternion.Euler(0f, 0f, spriteAngleOffset);
         rb.MoveRotation(rot);
-   }
+    }
 
     public void TakeHit(float dmg)
     {
+
         lives-= dmg;
         bool killed = lives <= 0;
         if (ScoreScript.Instance != null)
             ScoreScript.Instance.RegisterHit(killed);
         if (killed)
         {
-
+            audioManager.enemyDies();
             Instantiate(deathEffect, transform.position, Quaternion.identity);
             Destroy(gameObject);
 
@@ -107,5 +109,7 @@ public class Enemy2Script : MonoBehaviour
             TakeHit(0.1f);
         }
     }
+
 }
+
 

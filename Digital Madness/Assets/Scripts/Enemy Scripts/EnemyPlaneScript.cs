@@ -5,7 +5,7 @@ public class EnemyPlaneScript : MonoBehaviour
 
     private Rigidbody rb;
     public Transform player;
-
+    private AudioManager audioManager;
     public float moveSpeed = 4f;
     private float turnSpeed = 360f;
     public Vector3 rotationOffset = Vector3.zero;
@@ -18,6 +18,7 @@ public class EnemyPlaneScript : MonoBehaviour
 
     void Awake()
     {
+        audioManager = GameObject.FindWithTag("AudioManager").GetComponent<AudioManager>();
 
         rb = GetComponent<Rigidbody>();
         rb.useGravity = false;
@@ -85,6 +86,8 @@ public class EnemyPlaneScript : MonoBehaviour
             ScoreScript.Instance.RegisterHit(killed);
         if (killed)
         {
+
+            audioManager.enemyDies();
 
             Instantiate(deathEffect, transform.position, Quaternion.identity);
             Destroy(gameObject);

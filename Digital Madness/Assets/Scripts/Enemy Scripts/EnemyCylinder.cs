@@ -5,7 +5,7 @@ public class EnemyCylinder : MonoBehaviour
     private Rigidbody rb;
     private Transform player;
     private Transform center;
-
+    private AudioManager audioManager;
     private bool isClockwise = true;
     public float speed = 40f;
     private float radiusOffset = 13f;
@@ -32,7 +32,7 @@ public class EnemyCylinder : MonoBehaviour
         rb = GetComponent<Rigidbody>();
         rb.useGravity = false;
         rb.isKinematic = true;
-
+        audioManager = GameObject.FindWithTag("AudioManager").GetComponent<AudioManager>();
         if (player == null)
         {
             GameObject p = GameObject.Find("Player");
@@ -97,13 +97,15 @@ public class EnemyCylinder : MonoBehaviour
 
     public void TakeHit(float dmg)
     {
+
         lives-= dmg;
+
         bool killed = lives <= 0;
         if (ScoreScript.Instance != null)
             ScoreScript.Instance.RegisterHit(killed);
         if (killed)
         {
-
+            audioManager.enemyDies();
             Instantiate(deathEffect, transform.position, Quaternion.identity);
             Destroy(gameObject);
 

@@ -8,7 +8,7 @@ public class Enemy1Script : MonoBehaviour
     private Rigidbody rb;
     public Transform player;
     public Transform center;
-
+    public AudioManager audioManager;
     private float speed = 40f;
     public float turnRate = 90f;
     public float radiusOffset = 0f;
@@ -23,7 +23,7 @@ public class Enemy1Script : MonoBehaviour
 
     void Awake()
     {
-        
+        audioManager = GameObject.FindWithTag("AudioManager").GetComponent<AudioManager>();
         rb = GetComponent<Rigidbody>();
         rb.useGravity = false;
         rb.isKinematic = true;
@@ -76,6 +76,7 @@ public class Enemy1Script : MonoBehaviour
 
 
    public void TakeHit(float dmg)
+
     {
         lives -= dmg;
         bool killed = lives <= 0;
@@ -83,7 +84,7 @@ public class Enemy1Script : MonoBehaviour
             ScoreScript.Instance.RegisterHit(killed);
         if (killed)
         {
-
+            audioManager.enemyDies();
             Instantiate(deathEffect, transform.position, Quaternion.identity);
             Destroy(gameObject);
 
