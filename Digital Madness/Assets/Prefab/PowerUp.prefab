@@ -18,7 +18,7 @@ GameObject:
   - component: {fileID: 5829022705927823737}
   m_Layer: 0
   m_Name: PowerUp
-  m_TagString: Powerup
+  m_TagString: ShootPowerup
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
