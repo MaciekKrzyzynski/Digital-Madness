@@ -1,7 +1,6 @@
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using static UnityEditor.Searcher.SearcherWindow.Alignment;
 public class PlayerPlaneAttachScript : MonoBehaviour
 {
     private InputSystem_Actions controls;

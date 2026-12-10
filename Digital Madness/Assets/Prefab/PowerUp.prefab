@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 5512581016018132009}
   - component: {fileID: 1672119608996405414}
   - component: {fileID: 5829022705927823737}
+  - component: {fileID: 589871922207249770}
   m_Layer: 0
   m_Name: PowerUp
   m_TagString: ShootPowerup
@@ -4967,3 +4968,16 @@ ParticleSystemRenderer:
   m_MeshWeighting1: 1
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
+--- !u!114 &589871922207249770
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3630553349285645518}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d4291fe2fd40bae4cb445464ff8003a4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PickupScript
+  level: {fileID: 11400000, guid: 835218dd07fef364d92f03148fb2fe9b, type: 2}

@@ -1,7 +1,6 @@
 using System.Diagnostics.CodeAnalysis;
 using UnityEngine;
 using UnityEngine.InputSystem.Controls;
-using UnityEngine.SocialPlatforms.GameCenter;
 
 public class Enemy2Script : MonoBehaviour
 {

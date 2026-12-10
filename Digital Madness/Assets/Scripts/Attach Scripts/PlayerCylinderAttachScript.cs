@@ -1,6 +1,5 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
-using static UnityEditor.Searcher.SearcherWindow.Alignment;
 public class PlayerCylinderAttachScript : MonoBehaviour
 {
     private InputSystem_Actions controls;

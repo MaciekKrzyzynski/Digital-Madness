@@ -1,6 +1,5 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
-using static UnityEditor.Searcher.SearcherWindow.Alignment;
 public class PlayerAttachScript : MonoBehaviour
 {
     private InputSystem_Actions controls;
