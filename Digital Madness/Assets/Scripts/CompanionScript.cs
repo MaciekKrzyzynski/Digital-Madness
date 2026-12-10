@@ -6,7 +6,7 @@ public class CompanionScript : MonoBehaviour
     public float speed = 0.1f;
     private Vector3 originalPos;
     private Quaternion playerRotation;
-    private bool firing;
+    public bool firing;
     private InputSystem_Actions controls;
     public GameObject projectilePrefab;
     private bool targetInRange = false;

@@ -92,6 +92,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 47f62bc7a0eeff145b0d731099f179e9, type: 3}
       insertIndex: -1
       addedObject: {fileID: -244739463337364107}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 47f62bc7a0eeff145b0d731099f179e9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6822563379163744090}
   m_SourcePrefab: {fileID: 100100000, guid: 47f62bc7a0eeff145b0d731099f179e9, type: 3}
 --- !u!1 &8318971921235135397 stripped
 GameObject:
@@ -114,6 +117,8 @@ MonoBehaviour:
   moveSpeed: 4
   rotationOffset: {x: 180, y: 0, z: 0}
   deathEffect: {fileID: 3171452302185056723, guid: a896cbc2590741d43867ad9fd857bba7, type: 3}
+  powerUpShootPrefab: {fileID: 3630553349285645518, guid: 8a3ca79f10b3fcf40b8a3cd611f0fa6e, type: 3}
+  powerUpLifePrefab: {fileID: 3630553349285645518, guid: 31716660c95bd8a4f9542da8850b01d1, type: 3}
 --- !u!54 &3340292773189662646
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -281,3 +286,15 @@ TrailRenderer:
   m_Autodestruct: 0
   m_Emitting: 1
   m_ApplyActiveColorSpace: 1
+--- !u!114 &6822563379163744090
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8318971921235135397}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f2948b26067fe924393e75c85b4078aa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScoreScript

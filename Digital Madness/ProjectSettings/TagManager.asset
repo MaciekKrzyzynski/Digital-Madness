@@ -3,7 +3,17 @@
 --- !u!78 &1
 TagManager:
   serializedVersion: 3
-  tags: []
+  tags:
+  - AudioManager
+  - CylinderMap
+  - SphereMap
+  - PlaneMap
+  - MiniProjectile
+  - Enemy
+  - Projectile
+  - ScoreText
+  - ShootPowerup
+  - LifePowerup
   layers:
   - Default
   - TransparentFX

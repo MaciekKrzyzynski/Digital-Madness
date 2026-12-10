@@ -13,7 +13,7 @@ public class SpawnManager : MonoBehaviour
 
     public MenuManager menuManager;
 
-    public int wavesPerLevel = 3;
+    public int wavesPerLevel = 5;
     public float delayBetweenWaves = 2f;
     private int currentWave = 0;
     private bool waitingForWave = false;

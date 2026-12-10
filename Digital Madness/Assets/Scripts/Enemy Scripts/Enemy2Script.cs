@@ -22,7 +22,8 @@ public class Enemy2Script : MonoBehaviour
     private Vector3 axis;
     private Vector3 heading;
     public float lives = 2;
-
+    public GameObject powerUpShootPrefab;
+    public GameObject powerUpLifePrefab;
     Vector3 Center => center != null ? center.position : Vector3.zero;
 
     public GameObject deathEffect;
@@ -88,14 +89,20 @@ public class Enemy2Script : MonoBehaviour
 
         lives-= dmg;
         bool killed = lives <= 0;
-        if (ScoreScript.Instance != null)
-            ScoreScript.Instance.RegisterHit(killed);
         if (killed)
         {
             audioManager.enemyDies();
             Instantiate(deathEffect, transform.position, Quaternion.identity);
             Destroy(gameObject);
-
+            int randomPowerUp = Random.Range(0, 6);
+            if (randomPowerUp == 0)
+            {
+                Instantiate(powerUpShootPrefab, transform.position, Quaternion.identity);
+            }
+            else if (randomPowerUp == 1)
+            {
+                Instantiate(powerUpLifePrefab, transform.position, Quaternion.identity);
+            }
         }
     }
     void OnTriggerEnter(Collider other)

@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 1307878453705901530}
   - component: {fileID: 1841454719396821609}
   - component: {fileID: 3887988037893499997}
+  - component: {fileID: 8253592103487349116}
   m_Layer: 0
   m_Name: Enemy1Cylinder
   m_TagString: Enemy
@@ -106,9 +107,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 30c8ace4a83fc914b8b2e031d304ae91, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyCylinder
-  audioManager: {fileID: 0}
   speed: 40
   rotationOffset: {x: 0, y: 0, z: -180}
+  powerUpShootPrefab: {fileID: 3630553349285645518, guid: 8a3ca79f10b3fcf40b8a3cd611f0fa6e, type: 3}
+  powerUpLifePrefab: {fileID: 3630553349285645518, guid: 31716660c95bd8a4f9542da8850b01d1, type: 3}
   deathEffect: {fileID: 3171452302185056723, guid: a896cbc2590741d43867ad9fd857bba7, type: 3}
 --- !u!54 &1307878453705901530
 Rigidbody:
@@ -277,3 +279,15 @@ TrailRenderer:
   m_Autodestruct: 0
   m_Emitting: 1
   m_ApplyActiveColorSpace: 1
+--- !u!114 &8253592103487349116
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4177361306889214417}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f2948b26067fe924393e75c85b4078aa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScoreScript

@@ -15,7 +15,8 @@ public class EnemyPlaneScript : MonoBehaviour
     private Vector2 mapBoundsZ = new Vector2(-17, 17);
 
     public GameObject deathEffect;
-
+    public GameObject powerUpShootPrefab;
+    public GameObject powerUpLifePrefab;
     void Awake()
     {
         audioManager = GameObject.FindWithTag("AudioManager").GetComponent<AudioManager>();
@@ -82,8 +83,6 @@ public class EnemyPlaneScript : MonoBehaviour
     {
         lives -= dmg;
         bool killed = lives <= 0;
-        if (ScoreScript.Instance != null)
-            ScoreScript.Instance.RegisterHit(killed);
         if (killed)
         {
 
@@ -91,6 +90,15 @@ public class EnemyPlaneScript : MonoBehaviour
 
             Instantiate(deathEffect, transform.position, Quaternion.identity);
             Destroy(gameObject);
+            int randomPowerUp = Random.Range(0, 6);
+            if (randomPowerUp == 0)
+            {
+                Instantiate(powerUpShootPrefab, transform.position, Quaternion.identity);
+            }
+            else if (randomPowerUp == 1)
+            {
+                Instantiate(powerUpLifePrefab, transform.position, Quaternion.identity);
+            }
 
         }
 

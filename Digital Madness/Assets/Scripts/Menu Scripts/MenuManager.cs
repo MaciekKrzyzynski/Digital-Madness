@@ -19,6 +19,9 @@ public class MenuManager : MonoBehaviour
     public GameObject scoreUI;
     public Level level;
     public Material backgroundMaterial;
+
+    public PlayerScript playerScript;
+    public CompanionScript companionScript;
     private InputSystem_Actions controls;
     private bool inLevel = false;
     public SpawnManager spawnManager;
@@ -111,6 +114,9 @@ public class MenuManager : MonoBehaviour
         SetHud(false);
         turnEverythingOff(); 
         levels.SetActive(true);
+
+        playerScript.firing = false; // fixes a bug where projectiles stop working
+        companionScript.firing = false;
     }
 
     public void sphereLevel()

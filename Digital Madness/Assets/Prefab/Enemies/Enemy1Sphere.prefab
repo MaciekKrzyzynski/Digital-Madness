@@ -92,6 +92,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 47f62bc7a0eeff145b0d731099f179e9, type: 3}
       insertIndex: -1
       addedObject: {fileID: -6561775788039488391}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 47f62bc7a0eeff145b0d731099f179e9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3792394258516724332}
   m_SourcePrefab: {fileID: 100100000, guid: 47f62bc7a0eeff145b0d731099f179e9, type: 3}
 --- !u!1 &8833581159619822210 stripped
 GameObject:
@@ -139,9 +142,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Enemy1Script
   player: {fileID: 0}
   center: {fileID: 0}
+  audioManager: {fileID: 0}
   turnRate: 90
   radiusOffset: 0
   spriteAngleOffset: 180
+  powerUpShootPrefab: {fileID: 3630553349285645518, guid: 8a3ca79f10b3fcf40b8a3cd611f0fa6e, type: 3}
+  powerUpLifePrefab: {fileID: 3630553349285645518, guid: 31716660c95bd8a4f9542da8850b01d1, type: 3}
   deathEffect: {fileID: 3171452302185056723, guid: a896cbc2590741d43867ad9fd857bba7, type: 3}
 --- !u!135 &6710519087373760050
 SphereCollider:
@@ -283,3 +289,15 @@ TrailRenderer:
   m_Autodestruct: 0
   m_Emitting: 1
   m_ApplyActiveColorSpace: 1
+--- !u!114 &3792394258516724332
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8833581159619822210}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f2948b26067fe924393e75c85b4078aa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScoreScript

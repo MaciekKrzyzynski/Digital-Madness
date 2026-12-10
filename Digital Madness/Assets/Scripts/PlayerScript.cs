@@ -2,6 +2,7 @@ using UnityEngine;
 using System.Collections;
 using Unity.VisualScripting;
 using System.Security.Cryptography;
+using TMPro;
 
 public class PlayerScript : MonoBehaviour
 {
@@ -10,16 +11,20 @@ public class PlayerScript : MonoBehaviour
     public AudioManager audioManager;
     public GameObject projectilePrefab;
     public bool powerUp;
-    private bool firing;
+    public bool firing;
 
     private int maxLives = 5;
     public GameText heartsUI;
     private int lives;
-
     private bool invincible = false;
     private bool flickerTransparant = false;
     private float invincibleTime = 2.0f;
     private float flickerTime = 0.2f;
+
+    public TextMeshProUGUI gameOverText;
+
+    public int powerUpTime = 10;
+
 
 
     void Awake()
@@ -104,8 +109,9 @@ public class PlayerScript : MonoBehaviour
         heartsUI.SetLives(lives);
         if (lives <= 0)
         {
+            gameOverText.gameObject.SetActive(true);
             audioManager.playerDies();
-            gameObject.SetActive(false);
+            Destroy(gameObject);
         }
     }
 
@@ -116,11 +122,24 @@ public class PlayerScript : MonoBehaviour
             StartCoroutine(playerInvincibility());
             TakeDamage();
         }
+        if (other.CompareTag("ShootPowerup"))
+        {
+            powerUp = true;
+            Destroy(other.gameObject);
+            
+
+            StartCoroutine(PowerupCountdownRoutine());
+        }
+        if (other.CompareTag("LifePowerup"))
+        {
+            if (lives < 5)
+            {
+                lives++;
+                heartsUI.SetLives(lives);
+            }
+            Destroy(other.gameObject);
+        }
     }
-
-
-
-
 
     IEnumerator playerInvincibility()
     {
@@ -163,5 +182,9 @@ public class PlayerScript : MonoBehaviour
         invincible = false;
 
     }
-
+    IEnumerator PowerupCountdownRoutine()
+    {
+        yield return new WaitForSeconds(powerUpTime);
+        powerUp = false;
+    }
 }
